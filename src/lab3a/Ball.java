@@ -11,10 +11,20 @@ public class Ball {
 		this.dirX = dirX;
 		this.dirY = dirY;
 	}
-	
+	static int worldW;
+	static int worldH;
+	public static void setWorld(int w, int h) {
+		worldW = w;
+		worldH = h;
+	}
 	public Ball(int x, int y, int width, int height) {
 		this(x, y, width, height, 0,0);
 	} 
+	// When Java sees this('parameters here') as the first line inside a constructor, it means:
+	//"Call another constructor in this same class whose parameters match these values."
+	//this second constructor is setting default values for dirX and dirY, so if I don't want
+	// to set any values for those myself, I don't need to. Otherwise, we must set values to dirX and dirY every time
+	
 	public void Move() {
 	    x += dirX;
 	    y += dirY;
@@ -32,22 +42,19 @@ public class Ball {
 	    }											// keep the balls within the red tile
 
 	    // Right wall
-	    if (x > 300 - w) {
-	        x = 300 - w;
+	    if (x > worldW - w) {
+	        x = worldW - w;
 	        dirX = -dirX;
 	    }
 
 	    // Bottom wall
-	    if (y > 300 - h) {
-	        y = 300 - h;
+	    if (y > worldH - h) {
+	        y = worldH - h;
 	        dirY = -dirY;
 	    }
 	}
 
 }
 
-// When Java sees this(...) as the first line inside a constructor, it means:
-//"Call another constructor in this same class whose parameters match these values."
 
-//the second constructor is setting default values for dirX and dirY, so if I don't want
-// to set any values for those myself, I don't need to.
+

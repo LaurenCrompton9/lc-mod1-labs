@@ -17,20 +17,23 @@ public static void main(String[] args) {
 new Game();
 }
 
-Ball[] balls = new Ball[3]; //create an array of 3 new balls 
+Ball[] balls = new Ball[4]; //create an array of 3 new balls 
 
 int x = 0;
 
 Game() {
-    balls[0] = new Ball(80, 20, 30, 50, 15, 8);
-    balls[1] = new Ball(10, 20, 30, 50, 20, 30);
-    balls[2] = new Ball(10, 20, 30, 50, 5, 20); // index to each ball in the array and create a new ball and set values
+    balls[0] = new Ball(80, 20, 30, 50, 10, 10);
+    balls[1] = new Ball(10, 20, 30, 50, 15, 15);
+    balls[2] = new Ball(10, 20, 30, 50, 5, 5); // index to each ball in the array and create a new ball and set values
+    balls[3] = new Ball(150, 60, 60, 90);
 
     JFrame frame = new JFrame();
     this.setSize(400, 400);
     frame.add(this);
     frame.pack();
     frame.setVisible(true);
+    
+    Ball.setWorld(300, 600);
 
     Timer t = new Timer();
     TimerTask tt = new TimerTask() {
@@ -57,7 +60,7 @@ public void draw() {
 
 public void paint(Graphics g) {
     g.setColor(Color.RED);
-    g.fillRect(0, 0, 300, 300);
+    g.fillRect(0, 0, Ball.worldW, Ball.worldH);
 // move each ball and then draw
 g.setColor(Color.blue);
 for(int i = 0; i <balls.length; i++) {
