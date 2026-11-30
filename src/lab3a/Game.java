@@ -17,15 +17,15 @@ public static void main(String[] args) {
 new Game();
 }
 
-Ball[] balls = new Ball[4]; //create an array of 3 new balls 
+Shape[] shapes = new Shape[4]; //create an array of 3 new balls 
 
 int x = 0;
 
 Game() {
-    balls[0] = new Ball(80, 20, 30, 50, 10, 10);
-    balls[1] = new Ball(10, 20, 30, 50, 15, 15);
-    balls[2] = new Ball(10, 20, 30, 50, 5, 5); // index to each ball in the array and create a new ball and set values
-    balls[3] = new Ball(150, 60, 60, 90);
+    shapes[0] = new Shape(80, 20, 30, 50, 10, 10, ShapeType.Rectangle);
+    shapes[1] = new Shape(10, 20, 30, 50, 15, 15, ShapeType.Arc);
+    shapes[2] = new Shape(10, 20, 30, 50, 5, 5, ShapeType.Oval); // index to each ball in the array and create a new ball and set values
+    shapes[3] = new Shape(150, 60, 60, 90, 1, 1, ShapeType.RoundRectangle);
 
     JFrame frame = new JFrame();
     this.setSize(400, 400);
@@ -33,7 +33,7 @@ Game() {
     frame.pack();
     frame.setVisible(true);
     
-    Ball.setWorld(300, 600);
+    Shape.setWorld(300, 300);
 
     Timer t = new Timer();
     TimerTask tt = new TimerTask() {
@@ -60,13 +60,25 @@ public void draw() {
 
 public void paint(Graphics g) {
     g.setColor(Color.RED);
-    g.fillRect(0, 0, Ball.worldW, Ball.worldH);
+    g.fillRect(0, 0, Shape.worldW, Shape.worldH);
 // move each ball and then draw
 g.setColor(Color.blue);
-for(int i = 0; i <balls.length; i++) {
-	balls[i].Move();
-g.fillOval(balls[i].x, balls[i].y, balls[i].w, balls[i].h);
+
+for(int i = 0; i <shapes.length; i++) {
+	shapes[i].Move();
+	if(shapes[i].getShapeType() == ShapeType.Oval) {
+g.fillOval(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h);
+}
+	if(shapes[i].getShapeType() == ShapeType.Rectangle) {
+		g.fillRect(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h);
+}
+	if(shapes[i].getShapeType() == ShapeType.Arc) {
+		g.fillArc(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h, 0, 180);
+}
+	if(shapes[i].getShapeType() == ShapeType.RoundRectangle) {
+		g.fillRoundRect(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h, 10, 10);
+}
+}
+}
+}
 //for each ball in the balls array, move it and give it the corresponding values found in the array, assigned previously
-}
-}
-}

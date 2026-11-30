@@ -1,15 +1,17 @@
 package lab3a;
 
-public class Ball {
+public class Shape {
 	public int x, y, w, h;
 	private int dirX, dirY;
-	public Ball (int x, int y, int width, int height, int dirX, int dirY) {
+	private ShapeType shapeType;
+	public Shape (int x, int y, int width, int height, int dirX, int dirY, ShapeType shapeType) {
 		this.x = x;
 		this.y = y;
 		this.w = width;
 		this.h = height;
 		this.dirX = dirX;
 		this.dirY = dirY;
+		this.shapeType = shapeType;
 	}
 	static int worldW;
 	static int worldH;
@@ -17,8 +19,8 @@ public class Ball {
 		worldW = w;
 		worldH = h;
 	}
-	public Ball(int x, int y, int width, int height) {
-		this(x, y, width, height, 0,0);
+	public Shape(int x, int y, int width, int height, ShapeType shape) {
+		this(x, y, width, height, 0,0, shape);
 	} 
 	// When Java sees this('parameters here') as the first line inside a constructor, it means:
 	//"Call another constructor in this same class whose parameters match these values."
@@ -53,6 +55,11 @@ public class Ball {
 	        dirY = -dirY;
 	    }
 	}
+	public ShapeType getShapeType() {
+		// TODO Auto-generated method stub
+		return shapeType;
+	}
+
 
 }
 
