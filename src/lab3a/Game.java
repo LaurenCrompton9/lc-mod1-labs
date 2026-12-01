@@ -6,6 +6,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -17,15 +18,15 @@ public static void main(String[] args) {
 new Game();
 }
 
-Shape[] shapes = new Shape[4]; //create an array of 3 new balls 
+ArrayList<Shape> shapes = new ArrayList<Shape>(); //create an array of 3 new balls 
 
 int x = 0;
 
 Game() {
-    shapes[0] = new Shape(80, 20, 30, 50, 10, 10, ShapeType.Rectangle);
-    shapes[1] = new Shape(10, 20, 30, 50, 15, 15, ShapeType.Arc);
-    shapes[2] = new Shape(10, 20, 30, 50, 5, 5, ShapeType.Oval); // index to each ball in the array and create a new ball and set values
-    shapes[3] = new Shape(150, 60, 60, 90, 1, 1, ShapeType.RoundRectangle);
+    shapes.add(new Shape(80, 20, 30, 50, 10, 10, ShapeType.Rectangle));
+    shapes.add(new Shape(10, 20, 30, 50, 15, 15, ShapeType.Arc));
+    shapes.add(new Shape(10, 20, 30, 50, 5, 5, ShapeType.Oval)); // index to each ball in the array and create a new ball and set values
+    shapes.add(new Shape(150, 60, 60, 90, 1, 1, ShapeType.RoundRectangle));
 
     JFrame frame = new JFrame();
     this.setSize(400, 400);
@@ -64,19 +65,19 @@ public void paint(Graphics g) {
 // move each ball and then draw
 g.setColor(Color.blue);
 
-for(int i = 0; i <shapes.length; i++) {
-	shapes[i].Move();
-	if(shapes[i].getShapeType() == ShapeType.Oval) {
-g.fillOval(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h);
+for(int i = 0; i <shapes.size(); i++) {
+	shapes.get(i).Move();
+	if(shapes.get(i).getShapeType() == ShapeType.Oval) {
+g.fillOval(shapes.get(i).x, shapes.get(i).y, shapes.get(i).w, shapes.get(i).h);
 }
-	if(shapes[i].getShapeType() == ShapeType.Rectangle) {
-		g.fillRect(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h);
+	if(shapes.get(i).getShapeType() == ShapeType.Rectangle) {
+		g.fillRect(shapes.get(i).x, shapes.get(i).y, shapes.get(i).w, shapes.get(i).h);
 }
-	if(shapes[i].getShapeType() == ShapeType.Arc) {
-		g.fillArc(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h, 0, 180);
+	if(shapes.get(i).getShapeType() == ShapeType.Arc) {
+		g.fillArc(shapes.get(i).x, shapes.get(i).y, shapes.get(i).w, shapes.get(i).h, 0, 180);
 }
-	if(shapes[i].getShapeType() == ShapeType.RoundRectangle) {
-		g.fillRoundRect(shapes[i].x, shapes[i].y, shapes[i].w, shapes[i].h, 10, 10);
+	if(shapes.get(i).getShapeType() == ShapeType.RoundRectangle) {
+		g.fillRoundRect(shapes.get(i).x, shapes.get(i).y, shapes.get(i).w, shapes.get(i).h, 10, 10);
 }
 }
 }
