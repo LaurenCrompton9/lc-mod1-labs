@@ -28,7 +28,6 @@ public class Zoo {
 	}
 	void displayAnimalData() {
 		for(String animal1 : animalMap.keySet() ) {
-		
 			System.out.println(animal1 + " " + animalMap.get(animal1));
 		}
 	}
