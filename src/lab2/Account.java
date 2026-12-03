@@ -1,4 +1,4 @@
-package labs02;
+package lab2;
 
 public class Account {
 	private int id;
