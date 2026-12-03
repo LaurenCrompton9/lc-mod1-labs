@@ -18,8 +18,8 @@ public class Program {
 			cars[i].accelerate(2);
 			System.out.println("\n" + cars[i].getDetails());
 			 if(cars[i] instanceof RacingCar) {
-				 RacingCar rc = (RacingCar) cars[i];
-				 System.out.println(" Driver:" + rc.driver + " Turbo Factor: " + rc.turboFactor);
+				 RacingCar c = (RacingCar) cars[i];
+				 System.out.println(" Driver:" + c.driver + " Turbo Factor: " + c.turboFactor);
 			 }
 			 }
 		}
